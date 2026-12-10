@@ -1,16 +1,6 @@
-<p align="left"><strong><samp>「</samp></strong></p>
-<p align="center">
-  <samp>
-    <b>
-      Hello There 🐾
-    <br>
-      I'm echo, 爱好？雪涯，看海。
-    </b>
-  </samp>
-</p>
-<p align="right"><strong><samp>」</samp></strong></p>
+<h3 align="center"><samp>Hello There 🐾</samp></h3>
 
-<br>
+<p align="center"><samp>I'm echo, 爱好？雪涯，看海。</samp></p>
 
 <div align="center">
 
@@ -21,7 +11,7 @@
   <img width="40%" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=yu-echo&theme=github&title_color=0969da&text_color=1f2328&bg_color=ffffff&border_color=d1d9e0" />
 </a>
 
-<br><br>
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yu-echo/yu-echo/output/snake-dark.svg" />
