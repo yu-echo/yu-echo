@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>贪吃蛇 · 皮肤备选</title>
+<style>
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#f6f8fa; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:36px 24px 90px}
+.top h1{font-size:23px;margin:0 0 8px;font-weight:600}
+.top p{margin:0 0 6px;color:var(--muted);font-size:13.5px}
+.top code{background:#eff2f5;padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:12px}
+.skin{border:1px solid var(--line);border-radius:12px;background:#fff;margin:20px 0;overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid #eff2f5;flex-wrap:wrap}
+.bar h2{font-size:14.5px;margin:0;font-weight:600}
+.bar .note{color:var(--muted);font-size:12.5px}
+.bar .live{font-family:var(--mono);font-size:10.5px;color:#1a7f37;background:#dafbe1;border-radius:999px;padding:2px 8px}
+.sw{display:flex;gap:3px;margin-left:auto;align-items:center}
+.sw i{width:15px;height:15px;border-radius:3px;display:block;border:1px solid rgba(0,0,0,.07)}
+.pic{padding:18px 22px 22px}
+.pic img{display:block;width:100%}
+.how{margin-top:34px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px 24px}
+.how h3{margin:0 0 8px;font-size:15px}
+.how p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.how pre{margin:0;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  font-family:var(--mono);font-size:12px;line-height:1.7;overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <h1>贪吃蛇 · 皮肤备选</h1>
+  <p>五套配色，蛇色都和「最深的格子」拉开了色差（括号内为 RGB 欧氏距离），否则蛇爬到深格子上会隐身。</p>
+  <p>当前线上使用 <code>ink.svg</code>（墨黑）。换皮肤只需改 <code>.github/workflows/snake.yml</code> 里 <code>Recolor snake</code> 一步的色值，然后重跑 workflow。</p>
+  <p>注：这些是生成时的静态快照，贡献数据每天变化，格子分布会跟线上不一样，<b>只有配色是准的</b>。</p>
+</div>
+
+<section class="skin">
+  <div class="bar">
+    <h2>墨黑</h2><span class="live">线上</span>
+    <span class="note">格子只剩深浅，蛇是全图唯一的彩色，和卡片标题同色</span>
+    <div class="sw">
+      <i style="background:#0969da"></i><i style="background:#eef1f4"></i>
+      <i style="background:#d0d7de"></i><i style="background:#a3adb8"></i>
+      <i style="background:#6e7781"></i><i style="background:#24292f"></i>
+    </div>
+  </div>
+  <div class="pic"><img src="ink.svg" alt="ink"></div>
+</section>
+
+<section class="skin">
+  <div class="bar">
+    <h2>原生绿</h2>
+    <span class="note">GitHub 原生语义，蛇用近黑（色差 77）</span>
+    <div class="sw">
+      <i style="background:#1f2328"></i><i style="background:#ebedf0"></i>
+      <i style="background:#9be9a8"></i><i style="background:#40c463"></i>
+      <i style="background:#30a14e"></i><i style="background:#216e39"></i>
+    </div>
+  </div>
+  <div class="pic"><img src="github.svg" alt="github"></div>
+</section>
+
+<section class="skin">
+  <div class="bar">
+    <h2>页面蓝</h2>
+    <span class="note">格子跟卡片同色系，蛇用暖橙做对比（色差 253）</span>
+    <div class="sw">
+      <i style="background:#bc4c00"></i><i style="background:#eef2f6"></i>
+      <i style="background:#c6dcf7"></i><i style="background:#8ab8f0"></i>
+      <i style="background:#3d8be0"></i><i style="background:#0550ae"></i>
+    </div>
+  </div>
+  <div class="pic"><img src="blue.svg" alt="blue"></div>
+</section>
+
+<section class="skin">
+  <div class="bar">
+    <h2>暖橙</h2>
+    <span class="note">唯一跳出色系的，蛇用深蓝压住（色差 253）</span>
+    <div class="sw">
+      <i style="background:#0550ae"></i><i style="background:#fdf3ea"></i>
+      <i style="background:#ffd8b5"></i><i style="background:#ffb26b"></i>
+      <i style="background:#f0883e"></i><i style="background:#bc4c00"></i>
+    </div>
+  </div>
+  <div class="pic"><img src="amber.svg" alt="amber"></div>
+</section>
+
+<section class="skin">
+  <div class="bar">
+    <h2>流光</h2>
+    <span class="note">格子退成灰阶，蛇是紫→品红→朱红的横向渐变，带一层柔光（最小色差 102）</span>
+    <div class="sw">
+      <i style="background:#8250df"></i><i style="background:#bf3989"></i>
+      <i style="background:#e5534b"></i><i style="background:#d0d7de"></i>
+      <i style="background:#6e7781"></i><i style="background:#24292f"></i>
+    </div>
+  </div>
+  <div class="pic"><img src="flow.svg" alt="flow"></div>
+</section>
+
+<div class="how">
+  <h3>怎么切换</h3>
+  <p>打开 <code>.github/workflows/snake.yml</code>，找到 <code>Recolor snake</code> 这一步，把两个 <code>for v in ...</code> 循环里的色值换掉，然后 Actions → Generate Snake → Run workflow。</p>
+  <pre>for v in cs:#0969da ce:#eef1f4 c0:#eef1f4 c1:#d0d7de c2:#a3adb8 c3:#6e7781 c4:#24292f; do   # 浅色
+for v in cs:#58a6ff ce:#161b22 c0:#161b22 c1:#21262d c2:#30363d c3:#484f58 c4:#6e7781; do   # 深色</pre>
+</div>
+
+</div>
+</body>
+</html>

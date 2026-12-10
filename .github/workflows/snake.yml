@@ -26,22 +26,25 @@ jobs:
             dist/snake.svg
             dist/snake-dark.svg?palette=github-dark
 
-      # ── 换皮肤只改这一段：LIGHT 是浅色模式，DARK 是深色模式 ──────────────
+      # ── 换皮肤只改这一段：第一个 for 是浅色，第二个 for 是深色 ──────────────
+      #  预览与色值说明见仓库 skins/preview.html
       #  原生绿  LIGHT "cs:#1f2328 ce:#ebedf0 c0:#ebedf0 c1:#9be9a8 c2:#40c463 c3:#30a14e c4:#216e39"
       #          DARK  "cs:#f0f6fc ce:#161b22 c0:#161b22 c1:#0e4429 c2:#006d32 c3:#26a641 c4:#39d353"
       #  页面蓝  LIGHT "cs:#bc4c00 ce:#eef2f6 c0:#eef2f6 c1:#c6dcf7 c2:#8ab8f0 c3:#3d8be0 c4:#0550ae"
-      #  墨黑    LIGHT "cs:#0969da ce:#eef1f4 c0:#eef1f4 c1:#d0d7de c2:#a3adb8 c3:#6e7781 c4:#24292f"
       #  暖橙    LIGHT "cs:#0550ae ce:#fdf3ea c0:#fdf3ea c1:#ffd8b5 c2:#ffb26b c3:#f0883e c4:#bc4c00"
+      #  流光    LIGHT 用墨黑的格子，蛇改成横向渐变：见 skins/flow.svg 的 <defs> + .s 覆盖规则
       - name: Recolor snake
         run: |
           set -eu
           # snk 是 docker action，产物属主是 root，先夺回写权限，否则 sed -i 建不了临时文件
           sudo chown -R "$(id -u):$(id -g)" dist
           setv() { sed -i -E "s/--$2:[^;}]*/--$2:$3/" "$1"; }
-          for v in cs:#1f2328 ce:#ebedf0 c0:#ebedf0 c1:#9be9a8 c2:#40c463 c3:#30a14e c4:#216e39; do
+          # 墨黑 · 浅色
+          for v in cs:#0969da ce:#eef1f4 c0:#eef1f4 c1:#d0d7de c2:#a3adb8 c3:#6e7781 c4:#24292f; do
             setv dist/snake.svg "${v%%:*}" "${v#*:}"
           done
-          for v in cs:#f0f6fc ce:#161b22 c0:#161b22 c1:#0e4429 c2:#006d32 c3:#26a641 c4:#39d353; do
+          # 墨黑 · 深色
+          for v in cs:#58a6ff ce:#161b22 c0:#161b22 c1:#21262d c2:#30363d c3:#484f58 c4:#6e7781; do
             setv dist/snake-dark.svg "${v%%:*}" "${v#*:}"
           done
           echo "--- light ---"; grep -o ':root{[^}]*}' dist/snake.svg
