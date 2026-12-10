@@ -35,6 +35,8 @@ jobs:
       - name: Recolor snake
         run: |
           set -eu
+          # snk 是 docker action，产物属主是 root，先夺回写权限，否则 sed -i 建不了临时文件
+          sudo chown -R "$(id -u):$(id -g)" dist
           setv() { sed -i -E "s/--$2:[^;}]*/--$2:$3/" "$1"; }
           for v in cs:#1f2328 ce:#ebedf0 c0:#ebedf0 c1:#9be9a8 c2:#40c463 c3:#30a14e c4:#216e39; do
             setv dist/snake.svg "${v%%:*}" "${v#*:}"
